@@ -1,0 +1,25 @@
+{
+  "description": "幽灵大逃杀 · M0 手感原型（微信小游戏）",
+  "appid": "touristappid",
+  "projectname": "micro_game",
+  "compileType": "game",
+  "libVersion": "3.5.5",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": false,
+    "minified": false,
+    "urlCheck": false,
+    "uglifyFileName": false,
+    "ignoreDevUnusedFiles": false
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "docs" },
+      { "type": "folder", "value": "prototype" },
+      { "type": "file", "value": "README.md" },
+      { "type": "file", "value": ".gitignore" }
+    ]
+  },
+  "condition": {}
+}
