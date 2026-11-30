@@ -1,0 +1,199 @@
+{
+  "$comment": "规则卡配置示例。运行时只解释 kind 的 5 种取值，不执行任意脚本。新增规则 = 新增 JSON 条目。",
+  "version": 1,
+  "cards": [
+    {
+      "id": "big_is_danger",
+      "name": "大者恒危",
+      "verb": "躲",
+      "icon": "icon_big",
+      "duration": 20,
+      "weight": 1.0,
+      "minRound": 0,
+      "excludes": ["same_face"],
+      "intro": { "type": "anim", "asset": "card_big_is_danger", "seconds": 2 },
+      "effects": [
+        { "kind": "param", "target": "player.radius", "mapping": "rank", "from": 28, "to": 12 },
+        { "kind": "param", "target": "player.speed", "mapping": "rank", "from": 0.7, "to": 1.35 },
+        { "kind": "param", "target": "player.alpha", "mapping": "rank", "from": 1.0, "to": 0.55 }
+      ]
+    },
+    {
+      "id": "silence",
+      "name": "静默",
+      "verb": "藏",
+      "icon": "icon_silence",
+      "duration": 20,
+      "weight": 1.0,
+      "minRound": 0,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_silence", "seconds": 2 },
+      "effects": [
+        { "kind": "visual", "target": "player.ripple", "mapping": "constant", "value": true },
+        {
+          "kind": "visual",
+          "target": "player.invisible",
+          "mapping": "constant",
+          "value": true,
+          "params": { "afterStillSeconds": 3, "stillSpeedThreshold": 0.05 }
+        }
+      ]
+    },
+    {
+      "id": "gravity_flip",
+      "name": "重力翻转",
+      "verb": "抢",
+      "icon": "icon_gravity",
+      "duration": 20,
+      "weight": 0.9,
+      "minRound": 10,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_gravity_flip", "seconds": 2 },
+      "effects": [
+        {
+          "kind": "param",
+          "target": "arena.gravity",
+          "mapping": "time",
+          "params": { "flipIntervalSeconds": 6, "flipWarnSeconds": 1 }
+        },
+        { "kind": "hazard", "target": "outOfBounds", "mapping": "constant", "value": true }
+      ]
+    },
+    {
+      "id": "one_drop",
+      "name": "空投一件",
+      "verb": "抢",
+      "icon": "icon_drop",
+      "duration": 20,
+      "weight": 1.0,
+      "minRound": 0,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_one_drop", "seconds": 2 },
+      "effects": [
+        {
+          "kind": "spawn",
+          "target": "item.random",
+          "mapping": "constant",
+          "value": 1,
+          "params": {
+            "intervalSeconds": 5,
+            "maxAlive": 1,
+            "pickupEffect": "speedBoost",
+            "pickupDurationSeconds": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "time_debt",
+      "name": "时间债",
+      "verb": "算",
+      "icon": "icon_timedebt",
+      "duration": 20,
+      "weight": 0.8,
+      "minRound": 10,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_time_debt", "seconds": 2 },
+      "effects": [
+        {
+          "kind": "param",
+          "target": "player.timeBank",
+          "mapping": "constant",
+          "value": 8,
+          "params": { "gainPerSecondStill": 1.0, "spendPerSecondMoving": 1.5 }
+        },
+        { "kind": "hazard", "target": "timeBankZero", "mapping": "constant", "value": true }
+      ]
+    },
+    {
+      "id": "trail",
+      "name": "尾迹",
+      "verb": "绕",
+      "icon": "icon_trail",
+      "duration": 20,
+      "weight": 1.0,
+      "minRound": 2,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_trail", "seconds": 2 },
+      "effects": [
+        {
+          "kind": "spawn",
+          "target": "trail.segment",
+          "mapping": "time",
+          "params": { "emitIntervalSeconds": 0.1, "segmentLifeSeconds": 6, "width": 4 }
+        },
+        { "kind": "hazard", "target": "ownTrail", "mapping": "constant", "value": true }
+      ]
+    },
+    {
+      "id": "stack",
+      "name": "叠罗汉",
+      "verb": "合作",
+      "icon": "icon_stack",
+      "duration": 20,
+      "weight": 0.7,
+      "minRound": 10,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_stack", "seconds": 2 },
+      "effects": [
+        {
+          "kind": "spawn",
+          "target": "platform.safe",
+          "mapping": "constant",
+          "value": 1,
+          "params": { "heightUnits": 2, "cannotStandAlone": true }
+        }
+      ]
+    },
+    {
+      "id": "same_face",
+      "name": "同貌",
+      "verb": "猜",
+      "icon": "icon_same",
+      "duration": 20,
+      "weight": 1.0,
+      "minRound": 10,
+      "excludes": ["big_is_danger"],
+      "intro": { "type": "anim", "asset": "card_same_face", "seconds": 2 },
+      "effects": [
+        { "kind": "visual", "target": "player.silhouette", "mapping": "constant", "value": "uniform" },
+        { "kind": "visual", "target": "player.rankIndicator", "mapping": "constant", "value": false }
+      ]
+    },
+    {
+      "id": "mirror",
+      "name": "镜像",
+      "verb": "适应",
+      "icon": "icon_mirror",
+      "duration": 20,
+      "weight": 0.9,
+      "minRound": 2,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_mirror", "seconds": 2 },
+      "effects": [
+        { "kind": "control", "target": "input.x", "mapping": "constant", "value": -1 },
+        { "kind": "control", "target": "input.y", "mapping": "constant", "value": 1 }
+      ]
+    },
+    {
+      "id": "momentum",
+      "name": "借力",
+      "verb": "撞",
+      "icon": "icon_momentum",
+      "duration": 20,
+      "weight": 1.0,
+      "minRound": 2,
+      "excludes": [],
+      "intro": { "type": "anim", "asset": "card_momentum", "seconds": 2 },
+      "effects": [
+        {
+          "kind": "param",
+          "target": "collision.impulse",
+          "mapping": "constant",
+          "value": "conserved",
+          "params": { "restitution": 0.9, "equalMass": true }
+        }
+      ]
+    }
+  ]
+}
